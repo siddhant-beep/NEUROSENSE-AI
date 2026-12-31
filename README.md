@@ -4,7 +4,14 @@ A typing rhythm prototype. The analysis service measures the gaps between events
 
 ## Try the calculation
 
-From the repository root with Node.js 24, run `node --test backend/metrics.test.mjs`. The tests use only Node built-ins.
+From the repository root with Node.js 24, run `node --test backend/metrics.test.mjs backend/rhythm.test.mjs`. The tests use only Node built-ins.
+
+Run the [offline CLI](backend/rhythm.mjs) from Bash or PowerShell with a synthetic sample. It reads up to 512 KiB of JSON from standard input and writes one line of metrics. No server or package installation is needed.
+
+```sh
+echo '{"typingData":[{"timestamp":0},{"timestamp":1000},{"timestamp":3000}]}' | node backend/rhythm.mjs
+# {"speed":40,"consistency":75,"pattern":["pause-2s"]}
+```
 
 The [Express route](backend/src/routes/analyzeRoutes.ts) accepts `POST /api/analyze` with a JSON body such as
 
